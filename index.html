@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPG Transport - Panel</title>
+    <style>
+        /* Estilos Camuflaje Marino */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #001f3f 0%, #004a8c 50%, #0074D9 100%);
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ffffff;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            padding: 40px;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 { margin-bottom: 25px; font-weight: 700; }
+
+        .form-group { margin-bottom: 20px; text-align: left; }
+        label { display: block; margin-bottom: 8px; font-size: 0.9em; opacity: 0.9; }
+
+        input, select {
+            width: 100%; padding: 14px; border-radius: 12px; border: none;
+            background: rgba(255, 255, 255, 0.95); color: #001f3f; font-weight: 600;
+        }
+
+        .btn {
+            width: 100%; padding: 16px; border: none; border-radius: 12px;
+            font-size: 16px; font-weight: bold; cursor: pointer; transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-green { background: #2ECC40; color: #000; }
+        .btn-green:hover { background: #27ae36; transform: scale(1.02); }
+
+        .status-box { background: rgba(0, 255, 127, 0.1); padding: 25px; border-radius: 16px; border: 1px solid #2ECC40; margin-top: 20px; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>UPG Transport</h1>
+
+        <!-- PASO 1 -->
+        <div id="paso-inicio" class="view">
+            <button class="btn btn-green" onclick="mostrarPaso('paso-datos')">Comenzar recorrido</button>
+        </div>
+
+        <!-- PASO 2 -->
+        <div id="paso-datos" class="view hidden">
+            <div class="form-group">
+                <label>Usuario:</label>
+                <input type="text" id="input-usuario" placeholder="Nombre del conductor">
+            </div>
+            <div class="form-group">
+                <label>Ruta:</label>
+                <select id="ruta-select">
+                    <option value="Villagrán">Villagrán</option>
+                    <option value="Cortazar">Cortazar</option>
+                    <option value="Celaya">Celaya</option>
+                    <option value="La Milla">La Milla</option>
+                </select>
+            </div>
+            <button class="btn btn-green" onclick="iniciarServicio()">Iniciar</button>
+        </div>
+
+        <!-- PASO 3 -->
+        <div id="paso-ubicacion" class="view hidden">
+            <div class="status-box">
+                <p>✅ Ubicación actual compartiéndose</p>
+                <h3 id="display-usuario">--</h3>
+                <h3 id="display-ruta">--</h3>
+            </div>
+            <button class="btn" style="background:#ff4757; color:white; margin-top: 20px;" onclick="location.reload()">Finalizar</button>
+        </div>
+    </div>
+
+    <script>
+        function mostrarPaso(pasoId) {
+            document.querySelectorAll('.view').forEach(view => view.classList.add('hidden'));
+            document.getElementById(pasoId).classList.remove('hidden');
+        }
+
+        function iniciarServicio() {
+            const usuario = document.getElementById('input-usuario').value;
+            const ruta = document.getElementById('ruta-select').value;
+            
+            if(usuario.trim() === "") {
+                alert("Por favor, ingresa un nombre.");
+                return;
+            }
+
+            document.getElementById('display-usuario').innerText = "Conductor: " + usuario;
+            document.getElementById('display-ruta').innerText = "Ruta: " + ruta;
+            
+            mostrarPaso('paso-ubicacion');
+        }
+    </script>
+</body>
+</html>
